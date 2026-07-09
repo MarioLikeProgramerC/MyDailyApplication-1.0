@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+    <title>MyDailySetting(MDS)</title>
+</head>
+<body>
+    <h1>さて、今日は何をしていこうか？</h1>
+
+    <script type="text/javascript"　//持ち物表示用>
+        function youbi(num) {
+            document.myform.daybox.value = num;
+
+            let result = ""; // 表示する内容をここに溜めていく
+
+            if(num == 1){
+                result += "<h1>今日の持ち物</h1>";
+                result += "人間関係作りトレーニング<br>";
+                result += "マルチ符号化の基礎（情報基礎論）";
+            } else if(num == 2){
+                result += "<h1>今日の持ち物</h1>";
+                result += "Javaの教科書<br>";
+                result += "バイト用のマスク、靴下と普通の靴(NO クロックス)";
+                result += "<h3>ノートPC必須！！！！！！</h3>";
+            } else if(num == 3){
+                result += "<h1>今日の持ち物</h1>";
+                result += "中国語の教科書<br>";
+                result += "<h3>ノートPC不要！ただしレポートを書いてSSDに入れること！</h3>";
+                result += "バイト用のマスク、靴下と普通の靴(NO クロックス)";
+            } else if(num == 4){
+                result += "<h1>今日の持ち物</h1>";
+                result += "線形代数の教科書<br>";
+                result += "<h3>ノートPC必須！！！！！！</h3>";
+            } else if(num == 5){
+                result += "<h1>今日の持ち物</h1>";
+                result += "課題持ち帰り用のUSB型SSD<br>";
+                result += "<h3>ノートPC必須！！！！！！</h3>";
+            }
+            // ここに常時持っていくものを記録
+            result += "<br>イヤホン、モバイルバッテリー、Lightningケーブル";
+
+            // idが"result"の箱の中身を書き換える
+            document.getElementById("result").innerHTML = result;
+        }
+    </script>
+
+    <form name="myform">
+        <div>曜日を入力してね</div>
+        <input name="daybox" type="text" size="1">
+        <input type="button" value="月" onClick="youbi('1')">
+        <input type="button" value="火" onClick="youbi('2')">
+        <input type="button" value="水" onClick="youbi('3')">
+        <input type="button" value="木" onClick="youbi('4')">
+        <input type="button" value="金" onClick="youbi('5')">
+    </form>
+
+       <!-- ここが「曜日」表示専用の箱。最初は空っぽ -->
+    <div id="result"></div>
+
+    <script type="text/javascript">
+        let today = new Date(); // 今日の日付情報を取得
+        let dayNum = today.getDay(); // 曜日を数字で取得
+        if(dayNum >= 1 && dayNum <= 5){
+            youbi(dayNum); // 今日の曜日番号をそのままyoubiに渡す
+        }
+    </script>
+ 
+
+</body>
+</html>
